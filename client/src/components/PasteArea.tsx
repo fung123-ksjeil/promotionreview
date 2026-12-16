@@ -30,7 +30,6 @@ export default function PasteArea({ value, onChange, onPaste }: PasteAreaProps) 
         <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none text-muted-foreground">
           <ClipboardPaste className="w-10 h-10 mb-4 opacity-50" />
           <p className="text-base font-medium">Excel 데이터를 여기에 붙여넣기</p>
-          <p className="text-sm mt-1">(Ctrl+V / Cmd+V)</p>
           <p className="text-xs mt-4 text-muted-foreground/70">
             나이스 출결 데이터를 복사하여 붙여넣으세요
           </p>
