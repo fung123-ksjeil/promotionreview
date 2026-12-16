@@ -23,6 +23,10 @@ export async function generateExcelAndDownload(
 ): Promise<void> {
   const workbook = new ExcelJS.Workbook();
   const sheet = workbook.addWorksheet("사정원안");
+  // Excel의 좁게 인쇄 여백 (인치)
+  sheet.pageSetup.margins = {
+    left: 0.25, right: 0.25, top: 0.75, bottom: 0.75, header: 0.3, footer: 0.3,
+  };
 
   sheet.getColumn(1).width = 4.375;
   sheet.getColumn(2).width = 9.5;
@@ -79,7 +83,7 @@ export async function generateExcelAndDownload(
   info1Cell.value = `학년초 재적수 : ${initialCount}명`;
   info1Cell.font = infoFont;
   info1Cell.alignment = centerAlign;
-  info1Cell.border = { left: thinBorder, right: thinBorder, top: thinBorder, bottom: thinBorder };
+  info1Cell.style = { ...info1Cell.style, border: { left: { style: "thick" }, top: thinBorder, bottom: thinBorder } };
   sheet.getCell("B5").border = { top: thinBorder, bottom: thinBorder };
   sheet.getCell("C5").border = { top: thinBorder, bottom: thinBorder };
   sheet.getCell("D5").border = { right: thinBorder, top: thinBorder, bottom: thinBorder };
@@ -200,7 +204,7 @@ export async function generateExcelAndDownload(
   row42.getCell(1).value = `1년 개근  : ${results.oneYearPerfect.length}명`;
   row42.getCell(1).font = dataFont;
   row42.getCell(1).alignment = centerAlign;
-  row42.getCell(1).border = { left: thinBorder, right: thinBorder, top: thinBorder, bottom: thinBorder };
+  row42.getCell(1).style = { ...row42.getCell(1).style, border: { left: { style: "thick" }, top: thinBorder, bottom: thinBorder } };
   row42.getCell(2).border = { top: thinBorder, bottom: thinBorder };
   row42.getCell(3).border = { top: thinBorder, bottom: thinBorder };
   row42.getCell(4).border = { right: thinBorder, top: thinBorder, bottom: thinBorder };
