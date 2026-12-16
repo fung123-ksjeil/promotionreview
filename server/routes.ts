@@ -95,7 +95,7 @@ export async function registerRoutes(
       info1Cell.value = `학년초 재적수 : ${initialCount}명`;
       info1Cell.font = infoFont;
       info1Cell.alignment = centerAlign;
-      info1Cell.style = { ...info1Cell.style, border: { left: { style: "thick" }, top: thinBorder, bottom: thinBorder } };
+      info1Cell.style = { ...info1Cell.style, border: { left: thinBorder, top: thinBorder, bottom: thinBorder } };
       sheet.getCell("B5").border = { top: thinBorder, bottom: thinBorder };
       sheet.getCell("C5").border = { top: thinBorder, bottom: thinBorder };
       sheet.getCell("D5").border = { right: thinBorder, top: thinBorder, bottom: thinBorder };
@@ -248,7 +248,7 @@ export async function registerRoutes(
       row42.getCell(1).value = "1년 개근  : 00명";
       row42.getCell(1).font = dataFont;
       row42.getCell(1).alignment = centerAlign;
-      row42.getCell(1).style = { ...row42.getCell(1).style, border: { left: { style: "thick" }, top: thinBorder, bottom: thinBorder } };
+      row42.getCell(1).style = { ...row42.getCell(1).style, border: { left: thinBorder, top: thinBorder, bottom: thinBorder } };
       row42.getCell(2).border = { top: thinBorder, bottom: thinBorder };
       row42.getCell(3).border = { top: thinBorder, bottom: thinBorder };
       row42.getCell(4).border = { right: thinBorder, top: thinBorder, bottom: thinBorder };
