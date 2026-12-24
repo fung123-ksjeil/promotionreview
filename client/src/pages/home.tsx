@@ -22,7 +22,24 @@ export default function Home() {
   const [results, setResults] = useState<ProcessingResult | null>(null);
   const [isDownloading, setIsDownloading] = useState(false);
 
+  const dataHeaderRef = useRef<HTMLDivElement>(null);
+  const centerAfterPaste = useRef(false);
   const previewRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!centerAfterPaste.current) return;
+    // 입력 표의 스크롤 영역이 높이를 계산한 뒤 위치를 맞춘다.
+    let frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(() => {
+        centerAfterPaste.current = false;
+        dataHeaderRef.current?.scrollIntoView({
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+          block: "center",
+        });
+      });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [studentData]);
 
   useEffect(() => {
     if (status === "complete" && results) {
@@ -247,6 +264,7 @@ export default function Home() {
   const handlePaste = useCallback((data: string) => {
     setRawInput(data);
     const parsed = parseExcelData(data);
+    centerAfterPaste.current = parsed.length > 0;
     setStudentData(parsed);
     validateAndSetData(data, parsed);
     setStatus("idle");
@@ -493,7 +511,7 @@ export default function Home() {
 
           {studentData.length > 0 && (
             <Card>
-              <CardHeader className="flex flex-row flex-wrap items-center gap-x-4 gap-y-3 space-y-0 pb-4">
+              <CardHeader ref={dataHeaderRef} className="flex flex-row flex-wrap items-center gap-x-4 gap-y-3 space-y-0 pb-4">
                 <CardTitle className="text-lg flex items-center gap-2">
                   데이터 미리보기
                   <span className="text-sm font-normal text-muted-foreground">
@@ -528,7 +546,7 @@ export default function Home() {
                   데이터 지우기
                 </Button>
               </CardHeader>
-              <CardContent>
+              <CardContent className="min-h-[calc(50dvh-8rem)]">
                 <DataPreviewTable data={studentData} gradeType={gradeType} />
               </CardContent>
             </Card>
