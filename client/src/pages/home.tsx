@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect } from "react";
+import { useState, useCallback, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
@@ -21,6 +21,17 @@ export default function Home() {
   const [status, setStatus] = useState<ProcessingStatus>("idle");
   const [results, setResults] = useState<ProcessingResult | null>(null);
   const [isDownloading, setIsDownloading] = useState(false);
+
+  const previewRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (status === "complete" && results) {
+      previewRef.current?.scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+        block: "start",
+      });
+    }
+  }, [status, results]);
 
   const parseExcelData = useCallback((text: string): StudentData[] => {
     const normalizedText = text.replace(/\r\n/g, "\n").replace(/\r/g, "\n");
@@ -535,7 +546,7 @@ export default function Home() {
           )}
 
           {status === "complete" && results && (
-            <Card>
+            <Card ref={previewRef} className="scroll-mt-4">
               <CardHeader className="flex flex-row items-center justify-between gap-4 space-y-0 pb-4">
                 <CardTitle className="text-lg flex items-center gap-2">
                   <CheckCircle className="w-5 h-5 text-chart-2" />
