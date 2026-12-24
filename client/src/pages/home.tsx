@@ -482,14 +482,32 @@ export default function Home() {
 
           {studentData.length > 0 && (
             <Card>
-              <CardHeader className="flex flex-row items-center justify-between gap-4 space-y-0 pb-4">
+              <CardHeader className="flex flex-row flex-wrap items-center gap-x-4 gap-y-3 space-y-0 pb-4">
                 <CardTitle className="text-lg flex items-center gap-2">
                   데이터 미리보기
                   <span className="text-sm font-normal text-muted-foreground">
                     ({studentData.length}명)
                   </span>
                 </CardTitle>
+                <p className="text-sm text-muted-foreground">
+                  데이터가 올바르게 입력되었는지 확인해 주세요.
+                </p>
                 <Button
+                  onClick={processData}
+                  disabled={status === "processing"}
+                  data-testid="button-process"
+                >
+                  {status === "processing" ? (
+                    <>
+                      <Loader2 className="w-4 h-4 mr-2 animate-spin" />
+                      처리 중...
+                    </>
+                  ) : (
+                    "사정원안 생성"
+                  )}
+                </Button>
+                <Button
+                  className="ml-auto"
                   variant="outline"
                   size="default"
                   onClick={handleClear}
@@ -499,25 +517,8 @@ export default function Home() {
                   데이터 지우기
                 </Button>
               </CardHeader>
-              <CardContent className="space-y-4">
+              <CardContent>
                 <DataPreviewTable data={studentData} gradeType={gradeType} />
-
-                <div className="flex flex-col sm:flex-row gap-4 justify-end">
-                  <Button
-                    onClick={processData}
-                    disabled={status === "processing"}
-                    data-testid="button-process"
-                  >
-                    {status === "processing" ? (
-                      <>
-                        <Loader2 className="w-4 h-4 mr-2 animate-spin" />
-                        처리 중...
-                      </>
-                    ) : (
-                      "사정원안 생성"
-                    )}
-                  </Button>
-                </div>
               </CardContent>
             </Card>
           )}
