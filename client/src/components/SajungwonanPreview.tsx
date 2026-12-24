@@ -24,8 +24,6 @@ export default function SajungwonanPreview({ results, gradeType, classInfo }: Sa
   const teacher = classInfo?.teacher || "OOO";
   const initialCount = classInfo?.initialCount || "OO";
   const currentCount = classInfo?.currentCount || "OO";
-  const totalAward = results.oneYearPerfect.length + results.oneYearGood.length +
-    (is3rdGrade ? results.threeYearPerfect.length + results.threeYearGood.length : 0);
 
   const cellBorder = "border border-border";
   const cellPadding = "px-2 py-1";
@@ -49,7 +47,7 @@ export default function SajungwonanPreview({ results, gradeType, classInfo }: Sa
           <div className="flex justify-between font-bold mb-1" style={{ fontSize: "14px" }}>
             <span>학년초 재적수 : {initialCount}명</span>
             <span>현 재 적 수 :  {currentCount}명</span>
-            <span>사정대상자수 : {totalAward}명</span>
+            <span>사정대상자수 : OO명</span>
           </div>
 
           <div className="h-1"></div>
